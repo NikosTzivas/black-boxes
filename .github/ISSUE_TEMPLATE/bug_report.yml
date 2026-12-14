@@ -1,0 +1,40 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ..."
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "14.6"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model
+      placeholder: "MacBook Air M1"
+  - type: textarea
+    id: panel
+    attributes:
+      label: What does the panel's "Now:" line show?
+      description: Helps with templates that do not match.
+  - type: checkboxes
+    id: perms
+    attributes:
+      label: Permissions granted
+      options:
+        - label: Accessibility
+        - label: Screen Recording
