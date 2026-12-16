@@ -36,14 +36,14 @@ Black Boxes puts opaque boxes over exactly those areas, and remembers **where** 
 
 | | |
 |---|---|
-| ⬛ **Draw boxes** | Drag to draw, move, resize and delete boxes on any screen. |
-| 💾 **Templates** | Save sets of boxes with a name and switch them on or off. |
-| 🧭 **Context aware** | A template shows only in the **app**, **tab** (title match) and **desktop (Space)** where you made it. |
-| 🔎 **Keyword auto-hide** *(experimental, macOS + Windows)* | Type words like `password, token`. Black Boxes finds them on screen with OCR and hides them to the end of the line. |
-| 🫥 **Click-through** | Boxes never block your mouse or keyboard. |
-| 🪟 **Tiny control panel** | A small pink window you can collapse to a pill. Shown only while the app is active. |
-| 🌍 **English and Greek UI** | Follows your system language. |
-| 💻 **Three platforms** | Native app for each: Swift (macOS), C# / WPF (Windows), Python / GTK (Linux). |
+| **Draw boxes** | Drag to draw, move, resize and delete boxes on any screen. |
+| **Templates** | Save sets of boxes with a name and switch them on or off. |
+| **Context aware** | A template shows only in the **app**, **tab** (title match) and **desktop (Space)** where you made it. |
+| **Keyword auto-hide** *(experimental, macOS + Windows)* | Type words like `password, token`. Black Boxes finds them on screen with OCR and hides them to the end of the line. |
+| **Click-through** | Boxes never block your mouse or keyboard. |
+| **Tiny control panel** | A small pink window you can collapse to a pill. Shown only while the app is active. |
+| **English and Greek UI** | Follows your system language. |
+| **Three platforms** | Native app for each: Swift (macOS), C# / WPF (Windows), Python / GTK (Linux). |
 
 ## Install
 
@@ -117,25 +117,16 @@ Editing boxes needs a compositing window manager (GNOME, KDE, XFCE with composit
 
 ```mermaid
 flowchart LR
-    CM["👁️ Context Monitor<br/><i>which app, tab and desktop is active</i>"]
-    KS["🔎 Keyword Scanner<br/><i>OCR finds your keywords</i>"]
-    ST[("🗂️ AppState<br/><i>templates · boxes · scopes</i>")]
-    OV["🖥️ Overlay windows<br/><i>one per screen · click-through · above everything</i>"]
-    US["🙋 You: draw and edit boxes"]
+    CM["Context Monitor<br/>active app, tab, desktop"]
+    KS["Keyword Scanner<br/>OCR finds keywords"]
+    UI["Panel and editor<br/>draw and edit boxes"]
+    ST[("AppState<br/>templates, boxes, scopes")]
+    OV["Overlay windows<br/>one per screen, click-through"]
 
-    CM -- "① app · title · desktop" --> ST
-    KS -- "② keyword rectangles" --> ST
-    US -- "draw · edit" --> ST
-    ST -- "③ which boxes match?" --> OV
-
-    classDef watch fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    classDef state fill:#fce7f3,stroke:#db2777,color:#831843
-    classDef draw fill:#1f2937,stroke:#111827,color:#f9fafb
-    classDef user fill:#f3f4f6,stroke:#9ca3af,color:#374151
-    class CM,KS watch
-    class ST state
-    class OV draw
-    class US user
+    CM -- "app, title, desktop" --> ST
+    KS -- "keyword rectangles" --> ST
+    UI -- "edits" --> ST
+    ST -- "boxes that match" --> OV
 ```
 
 More detail and diagrams in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
