@@ -115,17 +115,27 @@ cd black-boxes/linux
 
 ## Πώς δουλεύει
 
-```
- ┌────────────┐   εφαρμογή · τίτλος · desktop  ┌──────────────┐
- │ Context    │ ─────────────────────────────▶ │  AppState    │
- │ Monitor    │                                │ (templates)  │
- └────────────┘                                └──────┬───────┘
- ┌────────────┐   ορθογώνια λέξεων                    │ ποια κουτιά ταιριάζουν;
- │ Keyword    │ ─────────────────────────────▶        ▼
- │ Scanner    │                              ┌──────────────────┐
- └────────────┘                              │ Overlay windows  │  ένα ανά οθόνη,
-                                             │ (διαπερατά)      │  πάνω από όλα
-                                             └──────────────────┘
+```mermaid
+flowchart LR
+    CM["👁️ Context Monitor<br/><i>ποια εφαρμογή, καρτέλα και desktop είναι ενεργά</i>"]
+    KS["🔎 Keyword Scanner<br/><i>το OCR βρίσκει τις λέξεις σου</i>"]
+    ST[("🗂️ AppState<br/><i>templates · κουτιά · scopes</i>")]
+    OV["🖥️ Overlay windows<br/><i>ένα ανά οθόνη · διαπερατά · πάνω από όλα</i>"]
+    US["🙋 Εσύ: σχεδιάζεις και επεξεργάζεσαι κουτιά"]
+
+    CM -- "① εφαρμογή · τίτλος · desktop" --> ST
+    KS -- "② ορθογώνια λέξεων" --> ST
+    US -- "draw · edit" --> ST
+    ST -- "③ ποια κουτιά ταιριάζουν;" --> OV
+
+    classDef watch fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef state fill:#fce7f3,stroke:#db2777,color:#831843
+    classDef draw fill:#1f2937,stroke:#111827,color:#f9fafb
+    classDef user fill:#f3f4f6,stroke:#9ca3af,color:#374151
+    class CM,KS watch
+    class ST state
+    class OV draw
+    class US user
 ```
 
 Περισσότερα στο [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (στα αγγλικά).
