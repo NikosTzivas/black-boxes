@@ -1,6 +1,16 @@
 # Architecture
 
-Black Boxes is a single native macOS app (Swift, AppKit + SwiftUI) with no third-party dependencies.
+Black Boxes has **one native app per platform**, all with the same architecture. This document describes the macOS app in detail, then lists what differs on Windows and Linux.
+
+| | macOS | Windows | Linux |
+|---|---|---|---|
+| Language / UI | Swift, AppKit + SwiftUI | C#, WPF | Python, GTK 3 |
+| Overlay | transparent borderless window per screen | two topmost layered windows per screen | unmanaged X11 window per monitor, shaped to the boxes |
+| Click-through | `ignoresMouseEvents` | `WS_EX_TRANSPARENT` | empty X11 input shape |
+| Foreground app / title | NSWorkspace + Accessibility API | `GetForegroundWindow` (no permission) | EWMH properties via python-xlib |
+| Desktop detection | private CGS call | `IVirtualDesktopManager` (documented COM) | `_NET_CURRENT_DESKTOP` |
+| Keyword OCR | ScreenCaptureKit + Vision | screen copy + `Windows.Media.Ocr` | not yet |
+| Dependencies | none | .NET 8 | GTK 3, pycairo, python-xlib |
 
 ## Big picture
 
@@ -89,3 +99,17 @@ When Black Boxes itself is frontmost (edit mode, dialogs), the previous real con
 ## Known limitations
 
 See the *Limitations* section in the [README](../README.md#limitations--please-read).
+
+## Windows specifics
+
+- **Two overlay layers per screen.** Static boxes live in one window; keyword boxes live in a second window that is excluded from screen capture (`SetWindowDisplayAffinity` with `WDA_EXCLUDEFROMCAPTURE`). The OCR copies the screen, so it must not see its own boxes. Side effect: keyword boxes are not visible in screen sharing.
+- **Virtual desktops.** Ordinary windows belong to exactly one desktop. `IVirtualDesktopManager.MoveWindowToDesktop` works for windows of the calling process, so the overlays are moved to the desktop of the foreground window whenever it changes.
+- **Shell windows** (taskbar, Alt+Tab, Start) are ignored as "foreground", otherwise clicking the taskbar would hide boxes while the app is still visible.
+- **DPI.** The manifest declares PerMonitorV2 and the overlays are placed with `SetWindowPos` in physical pixels.
+
+## Linux specifics
+
+- **Shape instead of transparency.** The overlay window is override-redirect (unmanaged, so it is above panels and fullscreen windows) and its X11 *bounding shape* is the union of the boxes. Nothing but the boxes is ever drawn, so no compositor is needed, and the empty *input shape* makes it click-through.
+- Unmanaged windows can end up below a window that was just raised, so they are re-raised twice a second.
+- **Editing** uses a separate fullscreen translucent toplevel window per monitor (needs a compositor).
+- **Wayland.** The app forces `GDK_BACKEND=x11`. Under Wayland it only sees XWayland windows.

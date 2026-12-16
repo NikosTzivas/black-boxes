@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Black Boxes
+Comment=Hide private areas of your screen with black boxes
+Exec=blackboxes
+Icon=blackboxes
+Terminal=false
+Categories=Utility;Security;
+StartupNotify=false

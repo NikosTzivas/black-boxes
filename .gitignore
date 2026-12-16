@@ -6,3 +6,11 @@ xcuserdata/
 DerivedData/
 .swiftpm/
 *.zip
+# Windows / .NET
+bin/
+obj/
+dist/
+*.user
+# Python
+__pycache__/
+*.pyc

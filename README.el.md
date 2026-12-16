@@ -4,13 +4,17 @@
 
 # Black Boxes
 
-**Κρύψε ό,τι είναι ιδιωτικό στην οθόνη του Mac σου — σε καφέ, τρένα και κοινόχρηστους χώρους.**
+**Κρύψε ό,τι είναι ιδιωτικό στην οθόνη σου — σε καφέ, τρένα και κοινόχρηστους χώρους.**
+
+macOS · Windows · Linux (X11)
 
 Σχεδίασε μαύρα κουτιά πάνω στην οθόνη, αποθήκευσέ τα ως templates και άφησε το Black Boxes να τα δείχνει μόνο στη σωστή εφαρμογή, καρτέλα και desktop.
 
 [![Build](https://github.com/NikosTzivas/black-boxes/actions/workflows/build.yml/badge.svg)](https://github.com/NikosTzivas/black-boxes/actions/workflows/build.yml)
-![Platform](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)
-![Swift](https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&logoColor=white)
+![Platform](https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-black)
+![Swift](https://img.shields.io/badge/Swift-F05138?logo=swift&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-E05C99)
 ![Status](https://img.shields.io/badge/status-early%20beta-orange)
 
@@ -35,30 +39,25 @@
 | ⬛ **Σχεδίαση κουτιών** | Σύρε για να σχεδιάσεις, μετακίνησε, άλλαξε μέγεθος και διέγραψε κουτιά σε κάθε οθόνη. |
 | 💾 **Templates** | Αποθήκευσε σύνολα κουτιών με όνομα και άνοιξέ τα ή κλείσε τα. |
 | 🧭 **Ξέρει πού βρίσκεσαι** | Ένα template φαίνεται μόνο στην **εφαρμογή**, **καρτέλα** (τίτλος) και **desktop (Space)** όπου το έφτιαξες. |
-| 🔎 **Αυτόματη απόκρυψη λέξεων** *(πειραματικό)* | Γράψε λέξεις όπως `password, token`. Το Black Boxes τις βρίσκει με OCR και τις κρύβει μέχρι το τέλος της γραμμής. |
+| 🔎 **Αυτόματη απόκρυψη λέξεων** *(πειραματικό, macOS + Windows)* | Γράψε λέξεις όπως `password, token`. Το Black Boxes τις βρίσκει με OCR και τις κρύβει μέχρι το τέλος της γραμμής. |
 | 🫥 **Διαπερατό** | Τα κουτιά δεν μπλοκάρουν ποντίκι ή πληκτρολόγιο. |
 | 🪟 **Μικρό πάνελ ελέγχου** | Ένα μικρό ροζ παράθυρο που μαζεύει σε pill. Φαίνεται μόνο όσο η εφαρμογή είναι ενεργή. |
 | 🌍 **Ελληνικό και αγγλικό UI** | Ακολουθεί τη γλώσσα του συστήματος. |
+| 💻 **Τρεις πλατφόρμες** | Native εφαρμογή για καθεμία: Swift (macOS), C# / WPF (Windows), Python / GTK (Linux). |
 
 ## Εγκατάσταση
 
-Δεν υπάρχουν ακόμα υπογεγραμμένες εκδόσεις, οπότε γίνεται build από τον κώδικα (περίπου ένα λεπτό):
+Δεν υπάρχουν ακόμα υπογεγραμμένες εκδόσεις. Κατέβασε build από τη σελίδα
+[Releases](https://github.com/NikosTzivas/black-boxes/releases) όταν υπάρχει, ή κάνε build από τον κώδικα.
+
+### macOS (14 ή νεότερο)
 
 ```bash
-# 1. Command Line Tools (παράλειψε το αν έχεις ήδη Xcode ή τα tools)
-xcode-select --install
-
-# 2. Κατέβασε τον κώδικα
+xcode-select --install        # μία φορά, αν δεν έχεις developer tools
 git clone https://github.com/NikosTzivas/black-boxes.git
 cd black-boxes
-
-# 3. Build και εκκίνηση
-make run
+make run                      # φτιάχνει το build/BlackBoxes.app και το ανοίγει
 ```
-
-Το `make app` φτιάχνει το `build/BlackBoxes.app`. Σύρε το στο `/Applications` αν θέλεις.
-
-### Άδειες
 
 Το macOS ζητά δύο άδειες. Η εφαρμογή δουλεύει και χωρίς αυτές, αλλά με λιγότερη ακρίβεια:
 
@@ -69,13 +68,48 @@ make run
 
 Μετά από νέο build το macOS μπορεί να θεωρήσει την εφαρμογή «καινούργια». Αν το πάνελ δείχνει προειδοποίηση ενώ η άδεια είναι ενεργή, αφαίρεσε την εγγραφή στις *Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια* και πρόσθεσέ την ξανά.
 
+### Windows (10 έκδοση 2004 ή νεότερο, 11)
+
+Χρειάζεται το [.NET 8 SDK](https://dotnet.microsoft.com/download):
+
+```powershell
+git clone https://github.com/NikosTzivas/black-boxes.git
+cd black-boxes
+dotnet run --project windows/BlackBoxes -c Release
+```
+
+Για ένα μόνο `BlackBoxes.exe` που δεν χρειάζεται εγκατεστημένο .NET:
+
+```powershell
+dotnet publish windows/BlackBoxes -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o dist
+```
+
+Δεν χρειάζονται ειδικές άδειες. Το πάνελ είναι κανονικό παράθυρο με εικονίδιο στο tray και το κλείσιμο το κρύβει στο tray.
+Η απόκρυψη λέξεων χρησιμοποιεί το OCR των Windows, άρα πρέπει να είναι εγκατεστημένη μια γλώσσα OCR (συνήθως τα αγγλικά είναι).
+
+### Linux (X11)
+
+```bash
+# 1. εξαρτήσεις
+sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 python3-xlib   # Debian / Ubuntu
+# sudo dnf install python3-gobject gtk3 python3-cairo python3-xlib         # Fedora
+# sudo pacman -S python-gobject gtk3 python-cairo python-xlib              # Arch
+
+# 2. εκκίνηση
+git clone https://github.com/NikosTzivas/black-boxes.git
+cd black-boxes/linux
+./run.sh            # ή ./install.sh για να μπει στο μενού εφαρμογών
+```
+
+Η επεξεργασία κουτιών χρειάζεται window manager με compositing (GNOME, KDE, XFCE με compositing, Cinnamon, i3 + picom, …).
+
 ## Χρήση
 
-1. Άνοιξε την εφαρμογή. Το ροζ πάνελ εμφανίζεται σε μια γωνία.
+1. Άνοιξε την εφαρμογή. Το ροζ πάνελ εμφανίζεται σε μια γωνία (σε Windows και Linux φαίνεται και στη γραμμή εργασιών).
 2. Πάτα **Επεξεργασία κουτιών** και σύρε στην οθόνη για να σχεδιάσεις. Το `Delete` σβήνει το επιλεγμένο κουτί, το `Esc` τελειώνει.
 3. Τα κουτιά αποθηκεύονται στο template και δένονται με την τρέχουσα εφαρμογή, καρτέλα και desktop.
 4. Αν φύγεις, τα κουτιά εξαφανίζονται. Όταν γυρίσεις, επιστρέφουν.
-5. Προαιρετικά: πρόσθεσε **λέξεις κλειδιά** σε ένα template για αυτόματη απόκρυψη κειμένου.
+5. Προαιρετικά (macOS και Windows): πρόσθεσε **λέξεις κλειδιά** σε ένα template για αυτόματη απόκρυψη κειμένου.
 
 > **Συμβουλή:** αν ένα template σταματήσει να ταιριάζει (π.χ. ένα site άλλαξε τον τίτλο της καρτέλας), πάτα **Ξαναπιάσε** στις ρυθμίσεις του template.
 
@@ -100,17 +134,36 @@ make run
 
 Το Black Boxes είναι **πρώιμο beta** και είναι ειλικρινές για το τι είναι:
 
-- **Προστατεύει από ανθρώπους που κοιτούν την οθόνη, όχι από λογισμικό.** Η κοινή χρήση ή καταγραφή ολόκληρης της οθόνης δείχνει και τα κουτιά. Όμως η καταγραφή *παραθύρου* ή *καρτέλας* (Zoom «share window», κοινή χρήση καρτέλας στο Chrome, OBS window capture) προσπερνά το overlay, και μια εφαρμογή με άδεια Screen Recording μπορεί να καταγράψει παράθυρα ξεχωριστά. **Δεν είναι όριο ασφαλείας.**
-- **Το OCR λέξεων είναι πειραματικό.** Τρέχει κάθε 1–2 δευτερόλεπτα, άρα νέο κείμενο μπορεί να φανεί για λίγο. Ταιριάζει και μέσα σε λέξεις (το `key` βρίσκει και το `keyboard`) και δουλεύει καλύτερα σε αγγλικό κείμενο.
-- **Η αναγνώριση desktop χρησιμοποιεί ιδιωτικό API του macOS** (το ίδιο που χρησιμοποιούν πολλοί window managers). Μπορεί να χαλάσει σε μελλοντική έκδοση. Όταν αποτυγχάνει, το Black Boxes θεωρεί το desktop άγνωστο και δεν περιορίζει με βάση αυτό.
-- Όταν αλλάζεις desktop με swipe μπορεί να υπάρξει μικρή καθυστέρηση μέχρι να ακολουθήσουν τα κουτιά.
-- Αναπτύχθηκε και δοκιμάστηκε σε Apple Silicon με macOS 14+. Το Intel δεν έχει δοκιμαστεί.
-- Η εφαρμογή έχει ad-hoc υπογραφή, δεν είναι notarized.
+**Όλες οι πλατφόρμες**
+- **Προστατεύει από ανθρώπους που κοιτούν την οθόνη, όχι από λογισμικό.** **Δεν είναι όριο ασφαλείας.** Το αν οι καταγραφές περιέχουν τα κουτιά εξαρτάται από τον τρόπο καταγραφής (δες παρακάτω).
+- **Μην βασίζεσαι μόνο σε αυτό** για κάτι που θα σε έβλαπτε πραγματικά αν φαινόταν.
+
+**macOS** (αναπτύχθηκε και δοκιμάστηκε εδώ, Apple Silicon, macOS 14+)
+- Η κοινή χρήση ή καταγραφή ολόκληρης της οθόνης δείχνει και τα κουτιά. Η καταγραφή *παραθύρου* ή *καρτέλας* (Zoom «share window», κοινή χρήση καρτέλας στο Chrome, OBS window capture) προσπερνά το overlay και μια εφαρμογή με άδεια Screen Recording μπορεί να καταγράψει παράθυρα ξεχωριστά.
+- Η αναγνώριση desktop (Space) χρησιμοποιεί ιδιωτικό API που μπορεί να χαλάσει σε μελλοντικό macOS. Όταν αποτυγχάνει, το desktop θεωρείται άγνωστο.
+- Το overlay είναι ένα παράθυρο για όλα τα desktops, άρα μετά από swipe μπορεί να υπάρξει μικρή καθυστέρηση μέχρι να ακολουθήσουν τα κουτιά.
+- Ad-hoc υπογραφή, όχι notarized.
+
+**Windows** (καινούργιο, γράφτηκε χωρίς πρόσβαση σε μηχάνημα Windows: περίμενε τραχιές άκρες)
+- Τα κουτιά φαίνονται στην κοινή χρήση οθόνης και στις καταγραφές. Τα κουτιά της **απόκρυψης λέξεων** σχεδιάζονται σε παράθυρο *εξαιρεμένο από την καταγραφή* (αλλιώς το OCR δεν θα διάβαζε το κείμενο από κάτω), άρα **δεν** φαίνονται στις κοινόχρηστες οθόνες.
+- Τα Windows δεν έχουν «εμφάνιση σε όλα τα desktops» για απλά παράθυρα, οπότε το overlay μεταφέρεται στο τρέχον εικονικό desktop όταν αλλάζεις. Μπορεί να υπάρξει μικρή καθυστέρηση.
+- Παιχνίδια σε αποκλειστική πλήρη οθόνη και κάποιες προστατευμένες επιφάνειες βίντεο σχεδιάζονται πάνω ή γύρω από το overlay.
+- Οι τίτλοι παραθύρων έρχονται από τη γραμμή τίτλου, άρα οι καρτέλες browser ταιριάζουν με τον τίτλο της ενεργής καρτέλας (π.χ. `Inbox - Mail - Google Chrome`).
+
+**Linux** (καινούργιο, γράφτηκε χωρίς πρόσβαση σε Linux desktop: περίμενε τραχιές άκρες)
+- Δουλεύει σε **X11**. Σε **Wayland** η εφαρμογή τρέχει μέσω XWayland και βλέπει μόνο παράθυρα X11 / XWayland. Τα native Wayland παράθυρα δεν αναγνωρίζονται και το overlay μπορεί να μην εμφανιστεί πάνω τους.
+- **Δεν υπάρχει ακόμα απόκρυψη λέξεων.**
+- Η επεξεργασία κουτιών χρειάζεται window manager με compositing.
+- Κοινή χρήση οθόνης: τα κουτιά είναι κανονικά παράθυρα, άρα η καταγραφή ολόκληρης της οθόνης τα δείχνει, ενώ η καταγραφή παραθύρου όχι.
+
+**Το OCR λέξεων (macOS και Windows) είναι πειραματικό.** Τρέχει κάθε 1–2 δευτερόλεπτα, άρα νέο κείμενο μπορεί να φανεί για λίγο. Δουλεύει καλύτερα σε αγγλικό κείμενο. Στο macOS ταιριάζει και μέσα σε λέξεις (το `key` βρίσκει και το `keyboard`).
 
 ## Roadmap
 
 - [ ] Global hotkey για άμεση απόκρυψη όλων (panic button)
-- [ ] Ένα overlay ανά desktop για να φύγει η καθυστέρηση στο swipe
+- [ ] Ένα overlay ανά desktop για να φύγει η καθυστέρηση στο swipe (macOS)
+- [ ] Απόκρυψη λέξεων στο Linux
+- [ ] Native υποστήριξη Wayland (layer-shell)
 - [ ] Αναγνώριση καρτελών με βάση το URL
 - [ ] Υπογεγραμμένες και notarized εκδόσεις
 - [ ] Import / export templates
@@ -120,20 +173,23 @@ make run
 ## Δομή του project
 
 ```
-Sources/BlackBoxes/
-├── main.swift            είσοδος της εφαρμογής
-├── Model.swift           Box, Template, Scope
-├── AppState.swift        κατάσταση, κανόνες ταιριάσματος, αποθήκευση
-├── Overlay.swift         διαφανή παράθυρα + επεξεργαστής κουτιών
-├── ContextMonitor.swift  ενεργή εφαρμογή, τίτλος καρτέλας, desktop
-├── KeywordScanner.swift  screenshot + Vision OCR
-├── Panel.swift           παράθυρο πάνελ ελέγχου
-├── PanelView.swift       SwiftUI διεπαφή
-├── Spaces.swift          αναγνώριση desktop (Space)
-└── Strings.swift         κείμενα Αγγλικά / Ελληνικά
+Sources/BlackBoxes/     εφαρμογή macOS (Swift, AppKit + SwiftUI)
+windows/BlackBoxes/     εφαρμογή Windows (C#, WPF)
+linux/blackboxes/       εφαρμογή Linux (Python, GTK 3 + python-xlib)
+docs/                   αρχιτεκτονική, assets
+scripts/  Makefile      build για macOS
+.github/workflows/      CI και για τις τρεις πλατφόρμες
 ```
 
-Τα templates σου αποθηκεύονται στο `~/Library/Application Support/BlackBoxes/data-v2.json`. Τίποτα δεν φεύγει από το Mac σου.
+Οι τρεις εφαρμογές έχουν τις ίδιες ιδέες και την ίδια διάταξη αρχείων (state, overlay, context monitor, panel) αλλά όχι κοινό κώδικα. Δες το [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (στα αγγλικά).
+
+Τα templates σου αποθηκεύονται τοπικά και ποτέ δεν φεύγουν από τον υπολογιστή σου:
+
+| | |
+|---|---|
+| macOS | `~/Library/Application Support/BlackBoxes/data-v2.json` |
+| Windows | `%APPDATA%\BlackBoxes\data-v1.json` |
+| Linux | `~/.config/blackboxes/data-v1.json` |
 
 ## Άδεια
 
